@@ -111,7 +111,19 @@
     .incident-closed{opacity:0.6}
     .video-link-box{background:#E3F2FD;border-radius:8px;padding:12px;margin-top:12px;border-left:3px solid var(--info)}
     .video-link-box-title{font-size:11px;font-weight:600;color:#1565C0;margin-bottom:6px}
-    @media(max-width:768px){.stats-row{grid-template-columns:repeat(2,1fr)}.cards-grid{grid-template-columns:1fr}.header{flex-direction:column;gap:16px;text-align:center}.nav-tab{font-size:12px;padding:10px}.nav-tab span:not(.badge){display:none}}
+        .vacation-section-title{font-size:18px;font-weight:700;color:var(--secondary);margin:24px 0 16px;padding-bottom:8px;border-bottom:2px solid var(--primary-light)}
+    .vacation-mine{background:linear-gradient(135deg,#E3F2FD,#BBDEFB)!important;border-left:4px solid var(--info)!important}
+    .vacation-other{background:var(--card);border-left:4px solid var(--warning)!important}
+    .vacation-other .card-icon{background:#FFF3E0!important}
+    .employee-name-badge{display:inline-block;background:var(--primary-light);color:var(--primary);padding:2px 10px;border-radius:12px;font-size:11px;font-weight:600;margin-left:8px}
+    .material-status-bar{height:4px;border-radius:2px;background:var(--border);overflow:hidden;margin:8px 0}
+    .material-status-bar-fill{height:100%;border-radius:2px;transition:width .8s ease;animation:barFill 1s ease-out}
+    .material-status-bar-fill.pendiente{width:33%;background:linear-gradient(90deg,#FFB300,#FF6B00)}
+    .material-status-bar-fill.entregado{width:66%;background:linear-gradient(90deg,#00C853,#2E7D32)}
+    .material-status-bar-fill.cerrado{width:100%;background:linear-gradient(90deg,#78909C,#546E7A)}
+    @keyframes barFill{from{width:0}}
+    .incident-closed{opacity:0.6}
+@media(max-width:768px){.stats-row{grid-template-columns:repeat(2,1fr)}.cards-grid{grid-template-columns:1fr}.header{flex-direction:column;gap:16px;text-align:center}.nav-tab{font-size:12px;padding:10px}.nav-tab span:not(.badge){display:none}}
   
     /* ==================== ANIMATED STATUS BADGES ==================== */
     .card-status {
@@ -351,7 +363,19 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 16px;
     }
-    @media(max-width:768px){
+        .vacation-section-title{font-size:18px;font-weight:700;color:var(--secondary);margin:24px 0 16px;padding-bottom:8px;border-bottom:2px solid var(--primary-light)}
+    .vacation-mine{background:linear-gradient(135deg,#E3F2FD,#BBDEFB)!important;border-left:4px solid var(--info)!important}
+    .vacation-other{background:var(--card);border-left:4px solid var(--warning)!important}
+    .vacation-other .card-icon{background:#FFF3E0!important}
+    .employee-name-badge{display:inline-block;background:var(--primary-light);color:var(--primary);padding:2px 10px;border-radius:12px;font-size:11px;font-weight:600;margin-left:8px}
+    .material-status-bar{height:4px;border-radius:2px;background:var(--border);overflow:hidden;margin:8px 0}
+    .material-status-bar-fill{height:100%;border-radius:2px;transition:width .8s ease;animation:barFill 1s ease-out}
+    .material-status-bar-fill.pendiente{width:33%;background:linear-gradient(90deg,#FFB300,#FF6B00)}
+    .material-status-bar-fill.entregado{width:66%;background:linear-gradient(90deg,#00C853,#2E7D32)}
+    .material-status-bar-fill.cerrado{width:100%;background:linear-gradient(90deg,#78909C,#546E7A)}
+    @keyframes barFill{from{width:0}}
+    .incident-closed{opacity:0.6}
+@media(max-width:768px){
       .evidence-grid-2col { grid-template-columns: 1fr; }
     }
     .evidence-detail-box{background:#f8f9fa;border-radius:8px;padding:12px;margin-top:10px}
@@ -362,7 +386,19 @@
     .comment-box-title{font-size:11px;font-weight:600;color:#E65100;margin-bottom:4px}
     .comment-box-text{font-size:13px;color:var(--text);line-height:1.5}
 
-    @media(max-width:768px){
+        .vacation-section-title{font-size:18px;font-weight:700;color:var(--secondary);margin:24px 0 16px;padding-bottom:8px;border-bottom:2px solid var(--primary-light)}
+    .vacation-mine{background:linear-gradient(135deg,#E3F2FD,#BBDEFB)!important;border-left:4px solid var(--info)!important}
+    .vacation-other{background:var(--card);border-left:4px solid var(--warning)!important}
+    .vacation-other .card-icon{background:#FFF3E0!important}
+    .employee-name-badge{display:inline-block;background:var(--primary-light);color:var(--primary);padding:2px 10px;border-radius:12px;font-size:11px;font-weight:600;margin-left:8px}
+    .material-status-bar{height:4px;border-radius:2px;background:var(--border);overflow:hidden;margin:8px 0}
+    .material-status-bar-fill{height:100%;border-radius:2px;transition:width .8s ease;animation:barFill 1s ease-out}
+    .material-status-bar-fill.pendiente{width:33%;background:linear-gradient(90deg,#FFB300,#FF6B00)}
+    .material-status-bar-fill.entregado{width:66%;background:linear-gradient(90deg,#00C853,#2E7D32)}
+    .material-status-bar-fill.cerrado{width:100%;background:linear-gradient(90deg,#78909C,#546E7A)}
+    @keyframes barFill{from{width:0}}
+    .incident-closed{opacity:0.6}
+@media(max-width:768px){
       .stats-row{grid-template-columns:repeat(2,1fr)}
 </style>
 </head>
@@ -440,12 +476,7 @@
       </div>
     </div>
 
-    <div class="modal-overlay" id="modalOverlay" onclick="closeModalOnOverlay(event)">
-      <div class="modal" onclick="event.stopPropagation()">
-        <div class="modal-header"><div class="modal-title" id="modalTitle">Notificaciones</div><button class="modal-close" onclick="closeModal()">×</button></div>
-        <div class="modal-body" id="modalBody"></div>
-      </div>
-    </div>
+    
 
     <div class="toast-container" id="toastContainer"></div>
   </div>
@@ -698,27 +729,63 @@
       renderEvidencias();
     };
 
-    function renderVacaciones() {
+    
+function calcularDias(inicio, fin) {
+  if (!inicio || !fin) return 1;
+  const d1 = new Date(inicio + 'T00:00:00');
+  const d2 = new Date(fin + 'T00:00:00');
+  const diff = Math.ceil((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
+  return diff > 0 ? diff : 1;
+}
+
+function renderVacaciones() {
       const grid = document.getElementById('gridVacaciones');
       const items = window._vacaciones || [];
-      if (items.length === 0) { grid.innerHTML = emptyState('🏖️', 'Sin solicitudes de vacaciones', 'No hay solicitudes de vacaciones registradas'); return; }
-      grid.innerHTML = items.map((v, idx) => {
-        const dias = v.dias || calcularDias(v.inicio, v.fin);
-        const estadoInfo = { pendiente: '⏳ Esperando aprobación', aprobado: '✅ Aprobada', rechazado: '❌ Rechazada' };
-        return `<div class="card" style="animation-delay:${idx * 0.06}s;"><div class="card-header"><div class="card-icon" style="background:#E3F2FD;">🏖️</div><span class="card-status ${getStatusClass(v.estado)}"><span class="status-dot ${v.estado}"></span>${v.estado}</span></div><div class="card-title">${v.tipo}</div><div style="background:var(--bg);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:12px;color:var(--text-light);">${estadoInfo[v.estado] || ''}</div><div class="card-desc">${v.notas || 'Sin notas'}</div><div class="card-meta"><span>📅 ${formatDate(v.inicio)} → ${formatDate(v.fin)}</span><span>⏱️ ${dias} día${dias !== 1 ? 's' : ''}</span><span>👤 ${v.userName || v.uid}</span></div><div class="card-actions"><button class="btn btn-info" onclick="markVacacion('${v.id}', ${v.estado === 'aprobado' ? 0 : 1})">${v.estado === 'aprobado' ? '↩️ Desaprobar' : '✅ Aprobar'}</button><button class="btn btn-danger" onclick="deleteItem('vacaciones','${v.id}')">🗑️ Eliminar</button></div></div>`;
-      }).join('');
+      const myItems = items.filter(v => v.uid === currentUser?.uid);
+      const otherItems = items.filter(v => v.uid !== currentUser?.uid);
+      const estadoVacInfo = { pendiente: '⏳ Esperando aprobación', aprobado: '✅ Aprobada', rechazado: '❌ Rechazada' };
+
+      let html = '';
+      if (myItems.length > 0) {
+        html += `<div class="vacation-section-title">🏖️ Mis Solicitudes (${myItems.length})</div><div class="cards-grid">`;
+        html += myItems.map((v, idx) => {
+          const dias = v.dias || calcularDias(v.inicio, v.fin);
+          return `<div class="card vacation-mine" style="animation-delay:${idx * 0.06}s;"><div class="card-header"><div class="card-icon" style="background:#E3F2FD;">🏖️</div><span class="card-status ${getStatusClass(v.estado)}">${getStatusIcon(v.estado)} ${v.estado}</span></div><div class="card-title">${v.tipo}</div><div style="background:var(--bg);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:12px;color:var(--text-light);">${estadoVacInfo[v.estado] || ''}</div><div class="card-desc">${v.notas || 'Sin notas'}</div><div class="card-meta"><span>📅 ${formatDate(v.inicio)} → ${formatDate(v.fin)}</span><span>⏱️ ${dias} día${dias !== 1 ? 's' : ''}</span></div><div class="card-meta" style="margin-top:8px;"><span style="font-size:11px;color:#999;">Solicitado: ${formatFirestoreDate(v.creado)}</span></div><div class="card-actions"><button class="btn btn-info" onclick="markVacacion('${v.id}', ${v.estado === 'aprobado' ? 0 : 1})">${v.estado === 'aprobado' ? '↩️ Desaprobar' : '✅ Aprobar'}</button><button class="btn btn-danger" onclick="deleteItem('vacaciones','${v.id}')">🗑️ Eliminar</button></div></div>`;
+        }).join('');
+        html += `</div>`;
+      }
+      if (otherItems.length > 0) {
+        html += `<div class="vacation-section-title">👥 Solicitudes de Empleados (${otherItems.length})</div><div class="cards-grid">`;
+        html += otherItems.map((v, idx) => {
+          const dias = v.dias || calcularDias(v.inicio, v.fin);
+          return `<div class="card vacation-other" style="animation-delay:${idx * 0.06}s;"><div class="card-header"><div class="card-icon" style="background:#FFF3E0;">👤</div><span class="card-status ${getStatusClass(v.estado)}">${getStatusIcon(v.estado)} ${v.estado}</span></div><div class="card-title">${v.tipo}<span class="employee-name-badge">${v.userName || 'Empleado'}</span></div><div style="background:var(--bg);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:12px;color:var(--text-light);">${estadoVacInfo[v.estado] || ''}</div><div class="card-desc">${v.notas || 'Sin notas'}</div><div class="card-meta"><span>📅 ${formatDate(v.inicio)} → ${formatDate(v.fin)}</span><span>⏱️ ${dias} día${dias !== 1 ? 's' : ''}</span></div><div class="card-meta" style="margin-top:8px;"><span style="font-size:11px;color:#999;">Solicitado: ${formatFirestoreDate(v.creado)}</span></div><div class="card-actions"><button class="btn btn-info" onclick="markVacacion('${v.id}', ${v.estado === 'aprobado' ? 0 : 1})">${v.estado === 'aprobado' ? '↩️ Desaprobar' : '✅ Aprobar'}</button><button class="btn btn-danger" onclick="deleteItem('vacaciones','${v.id}')">🗑️ Eliminar</button></div></div>`;
+        }).join('');
+        html += `</div>`;
+      }
+      if (myItems.length === 0 && otherItems.length === 0) {
+        html = emptyState('🏖️', 'Sin solicitudes de vacaciones', 'No hay solicitudes de vacaciones registradas');
+      }
+      grid.innerHTML = html;
     }
 
     function renderMateriales() {
       const grid = document.getElementById('gridMateriales');
       const items = window._materiales || [];
-      if (items.length === 0) { grid.innerHTML = emptyState('📦', 'Sin solicitudes de materiales', 'No hay solicitudes de materiales registradas'); return; }
       const urgenciaEmoji = { alta: '🔴', media: '🟡', baja: '🟢' };
-      grid.innerHTML = items.map((m, idx) => {
+      const estadoInfo = {
+        pendiente: { emoji: '⏳', texto: 'Pendiente de entrega', color: '#E65100', bg: '#FFF3E0', barClass: 'pendiente' },
+        entregado: { emoji: '✅', texto: 'Material entregado', color: '#2E7D32', bg: '#E8F5E9', barClass: 'entregado' },
+        cerrado:   { emoji: '🔒', texto: 'Solicitud finalizada', color: '#546E7A', bg: '#ECEFF1', barClass: 'cerrado' }
+      };
+
+      if (items.length === 0) { grid.innerHTML = emptyState('📦', 'Sin solicitudes de materiales', 'No hay solicitudes de materiales registradas'); return; }
+
+      grid.innerHTML = `<div class="cards-grid">` + items.map((m, idx) => {
         const isCerrado = m.estado === 'cerrado';
-        const estadoDesc = { pendiente: '⏳ Esperando entrega', entregado: '✅ Material entregado', cerrado: '🔒 Solicitud finalizada' };
-        return `<div class="card ${isCerrado ? 'incident-closed' : ''}" style="animation-delay:${idx * 0.06}s;"><div class="card-header"><div class="card-icon" style="background:#F3E5F5;">📦</div><span class="card-status ${getStatusClass(m.estado)}"><span class="status-dot ${m.estado}"></span>${m.estado}</span></div><div class="card-title">${m.item}${isCerrado ? ' <span style="font-size:11px;color:#999;">(Cerrado)</span>' : ''}</div><div style="background:var(--bg);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:12px;color:var(--text-light);">${estadoDesc[m.estado] || ''}</div><div class="card-desc">Cantidad: <strong>${m.cantidad}</strong></div><div class="card-meta"><span>${urgenciaEmoji[m.urgencia] || '⚪'} Urgencia ${m.urgencia}</span><span>👤 ${m.uid}</span></div><div class="card-actions">${!isCerrado ? `<button class="btn btn-info" onclick="markMaterial('${m.id}', '${m.estado === 'entregado' ? 'pendiente' : 'entregado'}')">${m.estado === 'entregado' ? '↩️ Pendiente' : '✅ Entregar'}</button><button class="btn btn-warning" onclick="toggleCerrarMaterial('${m.id}', 1)">🔒 Cerrar solicitud</button>` : `<button class="btn btn-info" onclick="toggleCerrarMaterial('${m.id}', 0)">🔓 Reabrir</button>`}<button class="btn btn-danger" onclick="deleteItem('materiales','${m.id}')">🗑️ Eliminar</button></div></div>`;
-      }).join('');
+        const isEntregado = m.estado === 'entregado';
+        const info = estadoInfo[m.estado] || estadoInfo.pendiente;
+        return `<div class="card ${isCerrado ? 'incident-closed' : ''}" style="${isEntregado ? 'border-left:4px solid var(--accent);' : ''}animation-delay:${idx * 0.06}s;"><div class="card-header"><div class="card-icon" style="background:#F3E5F5;">📦</div><span class="card-status ${getStatusClass(m.estado)}">${getStatusIcon(m.estado)} ${m.estado}</span></div><div class="card-title">${m.item}<span class="employee-name-badge">${m.userName || m.uid}</span></div><div class="material-status-bar"><div class="material-status-bar-fill ${info.barClass}"></div></div><div style="background:${info.bg};border-radius:8px;padding:12px 16px;margin:10px 0;display:flex;align-items:center;gap:12px;border:2px solid ${info.color}20;"><span style="font-size:28px;">${info.emoji}</span><div style="flex:1;"><div style="font-weight:700;font-size:14px;color:${info.color};">${info.texto}</div><div style="font-size:12px;color:var(--text-light);margin-top:2px;">${isCerrado ? 'Solicitud completada' : isEntregado ? 'Entregado' : 'Pendiente'}</div></div></div><div class="card-desc">Cantidad: <strong>${m.cantidad}</strong> unidad${m.cantidad > 1 ? 'es' : ''}</div><div class="card-meta"><span>${urgenciaEmoji[m.urgencia] || '⚪'} Urgencia ${m.urgencia}</span></div><div class="card-meta" style="margin-top:8px;"><span style="font-size:11px;color:#999;">Solicitado: ${formatFirestoreDate(m.creado)}</span></div><div class="card-actions">${!isCerrado ? `<button class="btn btn-info" onclick="markMaterial('${m.id}', '${m.estado === 'entregado' ? 'pendiente' : 'entregado'}')">${m.estado === 'entregado' ? '↩️ Pendiente' : '✅ Entregar'}</button><button class="btn btn-warning" onclick="toggleCerrarMaterial('${m.id}', 1)">🔒 Cerrar solicitud</button>` : `<button class="btn btn-info" onclick="toggleCerrarMaterial('${m.id}', 0)">🔓 Reabrir</button>`}<button class="btn btn-danger" onclick="deleteItem('materiales','${m.id}')">🗑️ Eliminar</button></div></div>`;
+      }).join('') + `</div>`;
     }
 
     function emptyState(icon, title, desc) {
@@ -876,6 +943,11 @@
     function showLoading(show) { 
       document.getElementById('loadingOverlay').classList.toggle('active', show); 
     }
+    document.addEventListener('keydown', e => { 
+      if (e.key === 'Escape') { 
+        closeLinkModal(); 
+      } 
+    });
   </script>
 </body>
 </html>

@@ -451,6 +451,44 @@ function renderVacaciones() {
   grid.innerHTML = html;
 }
 
+function buildEvidenceFilterBar() {
+  const months = [
+    { value: '', label: '📅 Todos los meses' },
+    { value: '01', label: 'Enero' }, { value: '02', label: 'Febrero' },
+    { value: '03', label: 'Marzo' }, { value: '04', label: 'Abril' },
+    { value: '05', label: 'Mayo' }, { value: '06', label: 'Junio' },
+    { value: '07', label: 'Julio' }, { value: '08', label: 'Agosto' },
+    { value: '09', label: 'Septiembre' }, { value: '10', label: 'Octubre' },
+    { value: '11', label: 'Noviembre' }, { value: '12', label: 'Diciembre' }
+  ];
+  const monthOptions = months.map(m => `<option value="${m.value}" ${evidenceFilterMonth === m.value ? 'selected' : ''}>${m.label}</option>`).join('');
+  const hasFilters = evidenceFilterMonth || evidenceFilterStartDate || evidenceFilterEndDate;
+  const totalCount = (window._evidencias || []).length;
+  return `
+    <div style="background:var(--card);border-radius:var(--radius);padding:16px 20px;margin-bottom:20px;box-shadow:var(--shadow);">
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+        <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:200px;">
+          <span style="font-size:13px;font-weight:600;color:var(--secondary);white-space:nowrap;">📅 Mes:</span>
+          <select id="evidenceMonthFilter" onchange="filterEvidenceByMonth(this.value)" 
+            style="flex:1;padding:10px 14px;border:2px solid var(--border);border-radius:var(--radius-sm);font-family:inherit;font-size:13px;background:var(--bg);cursor:pointer;min-width:160px;">
+            ${monthOptions}
+          </select>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:280px;">
+          <span style="font-size:13px;font-weight:600;color:var(--secondary);white-space:nowrap;">📆 Rango:</span>
+          <input type="date" id="evidenceDateStart" value="${evidenceFilterStartDate}" onchange="filterEvidenceByDateRange()"
+            style="flex:1;padding:10px 14px;border:2px solid var(--border);border-radius:var(--radius-sm);font-family:inherit;font-size:13px;background:var(--bg);min-width:120px;">
+          <span style="color:var(--text-light);font-size:13px;">→</span>
+          <input type="date" id="evidenceDateEnd" value="${evidenceFilterEndDate}" onchange="filterEvidenceByDateRange()"
+            style="flex:1;padding:10px 14px;border:2px solid var(--border);border-radius:var(--radius-sm);font-family:inherit;font-size:13px;background:var(--bg);min-width:120px;">
+        </div>
+        ${hasFilters ? `<button onclick="resetEvidenceFilters()" class="btn btn-danger" style="font-size:12px;padding:8px 14px;">🗑️ Limpiar filtros</button>` : ''}
+      </div>
+      ${hasFilters ? `<div style="margin-top:10px;font-size:12px;color:var(--primary);font-weight:500;">📊 Mostrando resultados filtrados de ${totalCount} incidencias totales</div>` : ''}
+    </div>
+  `;
+}
+
 // ==================== EVIDENCIAS: LISTA EXPANDIBLE ====================
 const TIPOS_INCIDENTE = [
   'Incidente en reparto',
@@ -484,51 +522,8 @@ function renderEvidencias() {
     items = items.filter(e => e.fecha <= evidenceFilterEndDate);
   }
 
-  // Build filter bar HTML
-  const months = [
-    { value: '', label: '📅 Todos los meses' },
-    { value: '01', label: 'Enero' }, { value: '02', label: 'Febrero' },
-    { value: '03', label: 'Marzo' }, { value: '04', label: 'Abril' },
-    { value: '05', label: 'Mayo' }, { value: '06', label: 'Junio' },
-    { value: '07', label: 'Julio' }, { value: '08', label: 'Agosto' },
-    { value: '09', label: 'Septiembre' }, { value: '10', label: 'Octubre' },
-    { value: '11', label: 'Noviembre' }, { value: '12', label: 'Diciembre' }
-  ];
-
-  const monthOptions = months.map(m => `<option value="${m.value}" ${evidenceFilterMonth === m.value ? 'selected' : ''}>${m.label}</option>`).join('');
-  const hasFilters = evidenceFilterMonth || evidenceFilterStartDate || evidenceFilterEndDate;
-  const filterCount = items.length;
-
-  let filterBarHtml = `
-    <div style="background:var(--card);border-radius:var(--radius);padding:16px 20px;margin-bottom:20px;box-shadow:var(--shadow);">
-      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
-        <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:200px;">
-          <span style="font-size:13px;font-weight:600;color:var(--secondary);white-space:nowrap;">📅 Mes:</span>
-          <select id="evidenceMonthFilter" onchange="filterEvidenceByMonth(this.value)" 
-            style="flex:1;padding:10px 14px;border:2px solid var(--border);border-radius:var(--radius-sm);font-family:inherit;font-size:13px;background:var(--bg);cursor:pointer;min-width:160px;">
-            ${monthOptions}
-          </select>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:280px;">
-          <span style="font-size:13px;font-weight:600;color:var(--secondary);white-space:nowrap;">📆 Rango:</span>
-          <input type="date" id="evidenceDateStart" value="${evidenceFilterStartDate}" onchange="filterEvidenceByDateRange()"
-            style="flex:1;padding:10px 14px;border:2px solid var(--border);border-radius:var(--radius-sm);font-family:inherit;font-size:13px;background:var(--bg);min-width:120px;">
-          <span style="color:var(--text-light);font-size:13px;">→</span>
-          <input type="date" id="evidenceDateEnd" value="${evidenceFilterEndDate}" onchange="filterEvidenceByDateRange()"
-            style="flex:1;padding:10px 14px;border:2px solid var(--border);border-radius:var(--radius-sm);font-family:inherit;font-size:13px;background:var(--bg);min-width:120px;">
-        </div>
-        ${hasFilters ? `<button onclick="resetEvidenceFilters()" class="btn btn-danger" style="font-size:12px;padding:8px 14px;">🗑️ Limpiar filtros</button>` : ''}
-      </div>
-      ${hasFilters ? `<div style="margin-top:10px;font-size:12px;color:var(--primary);font-weight:500;">📊 Mostrando ${filterCount} de ${(window._evidencias || []).length} incidencias</div>` : ''}
-    </div>
-  `;
-
-  if (items.length === 0) { 
-    grid.innerHTML = filterBarHtml + emptyState('📸', 'Sin incidencias en este período', 'Prueba con otros filtros o fechas'); 
-    return; 
-  }
-
-  // Build compact list
+  // Filters rendered by buildEvidenceFilterBar()
+    // Build compact list
   let html = filterBarHtml + '<div class="evidence-list-container">';
 
   items.forEach(e => {
@@ -675,7 +670,7 @@ window.resetEvidenceFilters = function() {
 function renderMateriales() {
   const grid = document.getElementById('gridMateriales');
   const items = window._materiales || [];
-  if (items.length === 0) { grid.innerHTML = emptyState('📦', 'Sin solicitudes de materiales', 'No hay solicitudes de materiales registradas'); return; }
+  if (items.length === 0) { grid.innerHTML = emptyState('📦', 'Sin solicitudes de materiales', 'No hay solicitudes de materiales registradas. Toca el botón + para crear una.'); return; }
   const urgenciaEmoji = { alta: '🔴', media: '🟡', baja: '🟢' };
   const estadoInfo = {
     pendiente: { emoji: '⏳', texto: 'Pendiente de entrega', color: '#E65100', bg: '#FFF3E0', barClass: 'pendiente', pct: '33%' },
@@ -768,7 +763,7 @@ function renderMateriales() {
   }
 
   if (myItems.length === 0 && otherItems.length === 0) {
-    html = emptyState('📦', 'Sin solicitudes de materiales', 'No hay solicitudes de materiales registradas');
+    html = emptyState('📦', 'Sin solicitudes de materiales', 'No hay solicitudes de materiales registradas. Toca el botón + para crear una.');
   }
 
   grid.innerHTML = html;
